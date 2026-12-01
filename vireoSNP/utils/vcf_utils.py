@@ -309,6 +309,9 @@ def parse_donor_GPb(GT_dat, tag='GT', min_prob=0.0):
         if code == "." or code == "./." or code == ".|.":
             return np.array([1/3, 1/3, 1/3])
         if tag == 'GT':
+            # partially missing calls, e.g., 0/. or ./1, are treated as missing
+            if "." in code.replace("|", "/").split("/"):
+                return np.array([1/3, 1/3, 1/3])
             _prob = np.array([0, 0, 0], float)
             _prob[int(float(code[0]) + float(code[-1]))] = 1
         elif tag == 'GP':
