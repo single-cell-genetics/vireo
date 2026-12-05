@@ -148,7 +148,7 @@ def vireo_wrap(AD, DP, GT_prior=None, n_donor=None, learn_GT=True, n_init=20,
 
 
     ## Predict doublets
-    if check_doublet:
+    if check_doublet and modelCA.n_donor > 1:
         doublet_prob, ID_prob, doublet_LLR = predict_doublet(modelCA, AD, DP)
     else:
         ID_prob = modelCA.ID_prob
