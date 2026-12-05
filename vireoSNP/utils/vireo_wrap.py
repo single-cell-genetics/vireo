@@ -152,7 +152,8 @@ def vireo_wrap(AD, DP, GT_prior=None, n_donor=None, learn_GT=True, n_init=20,
         doublet_prob, ID_prob, doublet_LLR = predict_doublet(modelCA, AD, DP)
     else:
         ID_prob = modelCA.ID_prob
-        doublet_prob = np.zeros((AD.shape[1], int(n_donor * (n_donor - 1) / 2)))
+        n_pairs = modelCA.n_donor * (modelCA.n_donor - 1) // 2
+        doublet_prob = np.zeros((AD.shape[1], n_pairs))
         doublet_LLR = np.zeros(AD.shape[1])
 
     theta_shapes = np.append(modelCA.beta_mu * modelCA.beta_sum,
